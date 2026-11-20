@@ -9,9 +9,8 @@
         update_password: on_create
 
     - name: Nastaveni klicu
-      ansible.builtin.authorized_key:
+      ansible.posix.authorized_key:
         user: "{{ app_user }}"
-        key: "{{ item }}"
         state: present
+        key: "{{ app_ssh_keys | join('\n') }}"
         exclusive: true
-      loop: "{{ app_ssh_keys }}"
