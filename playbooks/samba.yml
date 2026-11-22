@@ -84,7 +84,6 @@
         enabled: true
       loop:
         - smb
-        - nmb
 
   handlers:
     - name: Obnovit SELinux kontext
