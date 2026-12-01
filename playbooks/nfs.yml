@@ -1,5 +1,5 @@
 - name: NFS server a klient
-  hosts: all
+  hosts: servers
   become: true
   roles:
     - nfs_server
