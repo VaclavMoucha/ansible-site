@@ -1,0 +1,2 @@
+- name: Reexport NFS
+  ansible.builtin.command: exportfs -ra

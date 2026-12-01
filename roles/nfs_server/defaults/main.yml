@@ -1,0 +1,2 @@
+nfs_export_path: /srv/nfs/share
+nfs_export_clients: "*"

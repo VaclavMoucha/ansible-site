@@ -1,0 +1,16 @@
+- name: Instalace klientskych balicku
+  ansible.builtin.dnf:
+    name: nfs-utils
+    state: present
+
+- name: Lokalni mountpoint
+  ansible.builtin.file:
+    path: "{{ nfs_mount_point }}"
+    state: directory
+
+- name: Pripojeni vzdaleneho adresare
+  ansible.posix.mount:
+    src: "{{ nfs_server_host }}:{{ nfs_remote_path }}"
+    path: "{{ nfs_mount_point }}"
+    fstype: nfs
+    state: mounted

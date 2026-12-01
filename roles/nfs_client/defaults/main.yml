@@ -1,0 +1,2 @@
+nfs_mount_point: /mnt/nfs_kolega
+nfs_remote_path: /srv/nfs/share
