@@ -1,0 +1,25 @@
+---
+- name: Install Docker Engine and deploy test container
+  hosts: all
+  become: true
+
+  roles:
+    - role: docker
+
+  tasks:
+    - name: Allow test container HTTP port in home zone (TUL network)
+      ansible.posix.firewalld:
+        zone: home
+        port: "{{ docker_test_container_port | default(8080) }}/tcp"
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Run nginxdemos/hello test container
+      community.docker.docker_container:
+        name: hello-world-web
+        image: nginxdemos/hello
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "[::]:{{ docker_test_container_port | default(8080) }}:80"

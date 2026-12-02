@@ -1,0 +1,5 @@
+---
+docker_users:
+  - "{{ ansible_user }}"
+
+docker_test_container_port: 8080
